@@ -13,6 +13,11 @@ import FTTHRetention from './pages/FTTHRetention'
 import OLTInfraCharges from './pages/OLTInfraCharges'
 import Leads from './pages/Leads'
 
+import OLTList from './components/OLTList'
+import OLTWiseInfraCharges from './components/OLTWiseInfraCharges'
+import InfraChargesForm from './components/InfraChargesForm'
+import OLTForm from './components/OLTForm'
+
 
 
 function Logout(){
@@ -53,9 +58,15 @@ function App() {
                     /> */}
                     <Route element={<ProtectedRoute />}>
                         <Route path="/ftthretention" element={<FTTHRetention />} />
-                        <Route path="/OLTinfracharges" element={<OLTInfraCharges />} />
                         <Route path="/leads" element={<Leads />} />
                         <Route path="/about" element={<About />} />
+                        {/* <Route path="/OLTinfracharges" element={<OLTInfraCharges />} /> */}
+                        <Route path="/OLTinfracharges" element={<OLTInfraCharges />}>
+                          <Route index element={<OLTWiseInfraCharges />} />
+                          <Route path="OLTs" element={<OLTList />} />
+                          <Route path="addOlt" element={<OLTForm />} />
+                          <Route path="addOLTinfrarecord" element={<InfraChargesForm />} />
+                        </Route>
                     </Route>
               </Route>
 

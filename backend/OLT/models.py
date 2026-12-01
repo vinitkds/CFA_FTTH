@@ -75,8 +75,8 @@ class OLTInfraCharges(models.Model):
 
     # --------------------------------------------------
     # 1. FINANCIAL YEAR VALIDATION - 
-    #       a. It valdates vald string in financial_year entered by user
-    #       b. returns 203 from string in case financial year is 2023-24
+    #       a. It valdates valid string in financial_year entered by user
+    #       b. returns int 2023 from string in case financial year is 2023-24
     # --------------------------------------------------
 
     @staticmethod
@@ -129,7 +129,7 @@ class OLTInfraCharges(models.Model):
 
     # --------------------------------------------------
     # 4. FIND PREVIOUS FINANCIAL YEAR RECORD - 
-    # $$$$$$$$here recnt previous record is collected$$$$$$$$
+    # $$$$$$$$here recent previous record is collected$$$$$$$$
     # first for selected line to be modified or deleted start_year string is identified
     # then all records for self.olt_Id extracted from table OLT Infra Charges
     # then using pk = self.pk selected record excluded
@@ -142,8 +142,9 @@ class OLTInfraCharges(models.Model):
         if not self.OLT_id:             
             return None
 
-        current_year = self.get_year_start(self.financial_Year) # returns 2023 in case fy = 2023-24
-        # selectedYearStartString = self.get_year_start(self.financial_Year) # returns 2023
+        current_year = self.get_year_start(self.financial_Year) 
+        # current_year = 2023
+        # returns 2023 in case fy = 2023-24
 
         # get all OLTInfraCharges rows/records for given OLT
         records = OLTInfraCharges.objects.filter(
@@ -151,7 +152,8 @@ class OLTInfraCharges(models.Model):
         )
 
         if self.pk:     # check if selected row/record has a primary key
-            records = records.exclude(pk=self.pk) # filters out the current record from the database query results and saves in records  
+            records = records.exclude(pk=self.pk) 
+            # filters out the current record from the database query results and saves in records  
 
         if lock:
             records = records.select_for_update()
