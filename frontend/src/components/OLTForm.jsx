@@ -1,42 +1,67 @@
 import React, { useState } from 'react';
+import {Formik, useFormik} from 'formik'
 
-const OLTForm = () => {
-  const [formData, setFormData] = useState({
+const initialValues ={
     OLT_IP: '',
     OA_Name: '',
     dateOfInstallation: '',
     franchisee_Name: '',
     located_at: 'BSNL premises',
     REM_ID: '',
+}
+
+const OLTForm = () => {
+  // const [formData, setFormData] = useState({
+  //   OLT_IP: '',
+  //   OA_Name: '',
+  //   dateOfInstallation: '',
+  //   franchisee_Name: '',
+  //   located_at: 'BSNL premises',
+  //   REM_ID: '',
+  // });
+
+  // const handleChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setFormData((prev) => ({
+  //     ...prev,
+  //     [name]: value,
+  //   }));
+  // };
+
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   console.log('Form submitted:', formData);
+  // };
+
+  // const Formik = useFormik({
+  const {values, errors, handleBlur,handleChange, handleSubmit} = useFormik({
+    initialValues,
+    onSubmit : (values) =>{
+      console.log("🚀 ~ OLTForm ~ values:", values)     
+    }
   });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-  };
 
   return (
     <>
       <div>
         <h1>Add New OLT</h1>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} >
           <div>
             <label htmlFor="OLT_IP">OLT IP</label>
             <input
+              autoComplete='off'
               id="OLT_IP"
               type="text"
               name="OLT_IP"
-              value={formData.OLT_IP}
+              placeholder='Enter a valid OLT_IP'
+              // value={formData.OLT_IP}
+              // onChange={handleChange}
+              // value={Formik.values.OLT_IP}
+              value={values.OLT_IP}
               onChange={handleChange}
+              onBlur={handleBlur}
               required
             />
           </div>
@@ -47,8 +72,12 @@ const OLTForm = () => {
               id="OA_Name"
               type="text"
               name="OA_Name"
-              value={formData.OA_Name}
+              placeholder='Enter 3 char OA code'
+              // value={formData.OA_Name}
+              // onChange={handleChange}
+              value={values.OA_Name}
               onChange={handleChange}
+              onBlur={handleBlur}
               maxLength={3}
               required
             />
@@ -60,8 +89,11 @@ const OLTForm = () => {
               id="dateOfInstallation"
               type="date"
               name="dateOfInstallation"
-              value={formData.dateOfInstallation}
+              // value={formData.dateOfInstallation}
+              // onChange={handleChange}
+              value={values.dateOfInstallation}
               onChange={handleChange}
+              onBlur={handleBlur}
               required
             />
           </div>
@@ -72,8 +104,12 @@ const OLTForm = () => {
               id="franchisee_Name"
               type="text"
               name="franchisee_Name"
-              value={formData.franchisee_Name}
+              placeholder='Enter a Franchisee name'
+              // value={formData.franchisee_Name}
+              // onChange={handleChange}
+              value={values.franchisee_Name}
               onChange={handleChange}
+              onBlur={handleBlur}
               maxLength={50}
               required
             />
@@ -84,9 +120,13 @@ const OLTForm = () => {
             <select
               id="located_at"
               name="located_at"
-              value={formData.located_at}
+              // value={formData.located_at}
+              // onChange={handleChange}
+              value={values.located_at}
               onChange={handleChange}
-            >
+              onBlur={handleBlur}
+            > 
+              <option value=""></option>
               <option value="BSNL premises">BSNL premises</option>
               <option value="Own premises">Own premises</option>
             </select>
@@ -98,8 +138,12 @@ const OLTForm = () => {
               id="REM_ID"
               type="text"
               name="REM_ID"
-              value={formData.REM_ID}
+              placeholder='Enter REM Contract ID'
+              // value={formData.REM_ID}
+              // onChange={handleChange}
+              value={values.REM_ID}
               onChange={handleChange}
+              onBlur={handleBlur}
               maxLength={30}
               required
             />
