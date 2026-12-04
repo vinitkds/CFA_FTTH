@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {Formik, useFormik} from 'formik'
+import { OLTFormSchema } from '../schemas';
 
 const initialValues ={
     OLT_IP: '',
@@ -34,12 +35,17 @@ const OLTForm = () => {
   // };
 
   // const Formik = useFormik({
-  const {values, errors, handleBlur,handleChange, handleSubmit} = useFormik({
+  const {values, errors, touched, handleBlur,handleChange, handleSubmit} = useFormik({
     initialValues,
-    onSubmit : (values) =>{
-      console.log("🚀 ~ OLTForm ~ values:", values)     
+    validationSchema: OLTFormSchema,
+    onSubmit : (values, action) =>{
+      console.log("🚀 ~ OLTForm ~ values:", values);  
+      action.resetForm();
     }
+    
   });
+
+  console.log("🚀 ~ :45 ~ OLTForm ~ errors:", errors)
 
 
   return (
@@ -64,6 +70,7 @@ const OLTForm = () => {
               onBlur={handleBlur}
               required
             />
+            <p className='text-red-400'>{errors.OLT_IP && touched.OLT_IP?  errors.OLT_IP: null}</p>
           </div>
 
           <div>
@@ -81,6 +88,7 @@ const OLTForm = () => {
               maxLength={3}
               required
             />
+            <p className='text-red-400'>{errors.OA_Name && touched.OA_Name? errors.OA_Name: null}</p>
           </div>
 
           <div>
@@ -96,6 +104,7 @@ const OLTForm = () => {
               onBlur={handleBlur}
               required
             />
+            <p className='text-red-400'>{errors.dateOfInstallation && touched.dateOfInstallation? errors.dateOfInstallation : null}</p>
           </div>
 
           <div>
@@ -113,6 +122,7 @@ const OLTForm = () => {
               maxLength={50}
               required
             />
+            <p className='text-red-400'>{errors.franchisee_Name && touched.franchisee_Name? errors.franchisee_Name: null}</p>
           </div>
 
           <div>
@@ -126,10 +136,11 @@ const OLTForm = () => {
               onChange={handleChange}
               onBlur={handleBlur}
             > 
-              <option value=""></option>
+              {/* <option value=""></option> */}
               <option value="BSNL premises">BSNL premises</option>
               <option value="Own premises">Own premises</option>
             </select>
+            <p className='text-red-400'>{errors.located_at && touched.located_at ? errors.located_at : null}</p>
           </div>
 
           <div>
@@ -147,6 +158,7 @@ const OLTForm = () => {
               maxLength={30}
               required
             />
+            <p className='text-red-400'>{errors.REM_ID && touched.REM_ID ? errors.REM_ID: null}</p>
           </div>
 
           <button type="submit">Save</button>
