@@ -18,7 +18,7 @@ const Navbar = () => {
         </nav>
         <main className='bg-pink-50'>
             {/* <p className="p-6 text-red-500">NAVBAR V2</p> */}
-            <Outlet/>      {/* sidebar renders from here as a outlet of Navbar not from Home */}
+            <Outlet/>      sidebar renders from here as a outlet of Navbar not from Home
         </main>
     </>
   )
