@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import {Formik, useFormik} from 'formik'
 import { OLTFormSchema } from '../schemas';
+import {useDispatch} from 'react-redux'
+import {addOLT} from '../features/OLTSlice'
 
 const initialValues ={
     OLT_IP: '',
@@ -12,6 +14,7 @@ const initialValues ={
 }
 
 const OLTForm = () => {
+  const dispatch = useDispatch()
   // const [formData, setFormData] = useState({
   //   OLT_IP: '',
   //   OA_Name: '',
@@ -38,14 +41,20 @@ const OLTForm = () => {
   const {values, errors, touched, handleBlur,handleChange, handleSubmit} = useFormik({
     initialValues,
     validationSchema: OLTFormSchema,
-    onSubmit : (values, action) =>{
+    onSubmit : async (values, action) =>{
       console.log("🚀 ~ OLTForm ~ values:", values);  
-      action.resetForm();
-    }
-    
+      try {
+        await dispatch(addOLT(values)).unwrap();  //.unwrap() It turns a rejected Redux action back into a standard rejected Promise so catch (error) can handle failed saves without clearing your Formik inputs.
+
+        // Only resets the form after a successful save
+        action.resetForm();
+      } catch (error) {
+         console.error("Failed to save OLT:", error);
+      }
+    },
   });
 
-  console.log("🚀 ~ :45 ~ OLTForm ~ errors:", errors)
+  // console.log("🚀 ~ :45 ~ OLTForm ~ errors:", errors)
 
 
   return (

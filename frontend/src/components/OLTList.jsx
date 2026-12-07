@@ -17,6 +17,14 @@ const OLTList = () => {
   return (
     <>
       <div>OLTList</div>
+        <div>
+          <span className='px-2 font-bold bg-gray-200'>OLT_IP</span>
+          <span className='px-2 font-bold bg-gray-200'>OA_Name</span>
+          <span className='px-2 font-bold bg-gray-200'>dateOfInstallation</span>
+          <span className='px-2 font-bold bg-gray-200'>franchisee_Name</span>
+          <span className='px-2 font-bold bg-gray-200'>located_at</span>
+          <span className='px-2 font-bold bg-gray-200'>REM_ID</span>
+        </div>
       {
         OLTList?.map((OLT, index)=>(
           <div key={index} className='boder border-2 p-1 m-1'>
@@ -24,7 +32,7 @@ const OLTList = () => {
             <span className='px-2'>{OLT.OA_Name}</span>
             <span className='px-2'>{OLT.dateOfInstallation}</span>
             <span className='px-2'>{OLT.franchisee_Name}</span>
-            <span className='px-2'>{OLT.locate_at}</span>
+            <span className='px-2'>{OLT.located_at}</span>
             <span className='px-2'>{OLT.REM_ID}</span>
           </div>
         ))

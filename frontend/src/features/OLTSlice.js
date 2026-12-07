@@ -44,7 +44,7 @@ const getOLTList = createAsyncThunk(
 )
 const addOLT = createAsyncThunk(
     'OLT/addOLT',
-    async(_, {rejectWithValue}) => {
+    async(OLT, {rejectWithValue}) => {
         try {
             console.log('x', OLT)
             const response = await api.post("/api/OLT/networkelement/", OLT)
