@@ -23,6 +23,7 @@ const initialState = {
     state: 'idle',
     error: null,
     mutationState: false,
+    selectedOLT: null,
 };
 
 const getOLTList = createAsyncThunk(
@@ -61,10 +62,40 @@ const addOLT = createAsyncThunk(
     }
 )
 
+const deleteOLT = createAsyncThunk(
+    'OLT/deleteOLT',
+    async(OLT, {rejectWithValue}) => {
+        try {
+            console.log('OLT to be deleted', OLT.id)
+            const response = await api.delete(`/api/OLT/networkelement/${OLT.id}/`)
+            console.log("OLT deleted:", response.data)
+            return OLT.id
+            // return response.data
+        } catch (error) {
+            console.error("Error deleting OLT:", error)
+            if(error.response){
+                return rejectWithValue(error.response.data)
+            }else{
+                return rejectWithValue(error.message)
+            }
+        }
+    }
+)
+
 export const OLTSlice = createSlice({
     name : 'OLT',
     initialState,
-    reducers: {},
+    
+    reducers: {
+        // setSelectedOLT: (state, action) => {
+        //     state.selectedOLT = action.payload;
+        // },
+        
+        // clearSelectedOLT: (state) => {
+        //     state.selectedOLT = null;
+        // },
+    },
+
     extraReducers: (builder) =>{
         builder
             .addCase(getOLTList.pending, (state, action) =>{
@@ -95,9 +126,25 @@ export const OLTSlice = createSlice({
                 state.status = 'failed';
                 state.error = action.payload;
             })
+    
+        // =====================================================
             
+            .addCase(deleteOLT.pending, (state, action) =>{
+                state.status = 'loading';
+            })
+            .addCase(deleteOLT.fulfilled, (state, action) =>{
+                state.status = 'succeeded';
+                const deletedOLTid = action.payload;
+                state.OLTs = state.OLTs.filter((OLT) => OLT.id != deletedOLTid);
+                state.mutationState = ! state.mutationState;
+            })
+            .addCase(deleteOLT.rejected, (state, action) =>{
+                state.status = 'failed';
+                state.error = action.payload;
+            })
     }
 })
 
 export default OLTSlice.reducer
-export {getOLTList, addOLT};
+export {getOLTList, addOLT, deleteOLT};
+// export const { setSelectedOLT, clearSelectedOLT } = OLTSlice.actions;

@@ -1,7 +1,8 @@
 import React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
-import { getOLTList, addOLT } from '../features/OLTSlice'
+import { getOLTList, addOLT, deleteOLT } from '../features/OLTSlice'
+// import { setSelectedOLT } from '../features/OLTSlice'
 
 const OLTList = () => {
   const {OLTs: OLTList , status: OLTListStatus, error:OLTListError} = useSelector(state => state.OLT)
@@ -34,6 +35,16 @@ const OLTList = () => {
             <span className='px-2'>{OLT.franchisee_Name}</span>
             <span className='px-2'>{OLT.located_at}</span>
             <span className='px-2'>{OLT.REM_ID}</span>
+            <button 
+              onClick={()=>dispatch(deleteOLT(OLT))} 
+              className='bg-red-400 text-white font-bold px-5 py-0.5 rounded'>
+              X
+            </button>
+            {/* <button 
+              onClick={()=>dispatch(setSelectedOLT(OLT))} 
+              className='bg-blue-400 text-white font-bold px-5 py-0.5 rounded'>
+              Edit
+            </button> */}
           </div>
         ))
       }

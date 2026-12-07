@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {Formik, useFormik} from 'formik'
 import { OLTFormSchema } from '../schemas';
-import {useDispatch} from 'react-redux'
+import {useDispatch, useSelector} from 'react-redux'
 import {addOLT} from '../features/OLTSlice'
 
 const initialValues ={
@@ -15,29 +15,18 @@ const initialValues ={
 
 const OLTForm = () => {
   const dispatch = useDispatch()
-  // const [formData, setFormData] = useState({
-  //   OLT_IP: '',
-  //   OA_Name: '',
-  //   dateOfInstallation: '',
-  //   franchisee_Name: '',
-  //   located_at: 'BSNL premises',
-  //   REM_ID: '',
-  // });
 
-  // const handleChange = (e) => {
-  //   const { name, value } = e.target;
-  //   setFormData((prev) => ({
-  //     ...prev,
-  //     [name]: value,
-  //   }));
-  // };
+//   const selectedOLT = useSelector((state) => state.olt.selectedOLT);
+//   useEffect(() => {
+//   if (selectedOLT) {
+//     setFormData({
+//       name: selectedOLT.name,
+//       ip_address: selectedOLT.ip_address,
+//       // ...other fields
+//     });
+//   }
+// }, [selectedOLT]);
 
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-  //   console.log('Form submitted:', formData);
-  // };
-
-  // const Formik = useFormik({
   const {values, errors, touched, handleBlur,handleChange, handleSubmit} = useFormik({
     initialValues,
     validationSchema: OLTFormSchema,
